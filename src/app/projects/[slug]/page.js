@@ -2,10 +2,10 @@
 
 import React from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Navbar from "@/components/pages/home/Navbar";
-import Footer from "@/components/pages/home/Footer";
-import ProjectDetails from "@/components/pages/home/ProjectDetails";
-import ScrollToTop from "@/components/pages/home/ScrollToTop";
+import Navbar from "@/views/home/Navbar";
+import Footer from "@/views/home/Footer";
+import ProjectDetails from "@/views/home/ProjectDetails";
+import ScrollToTop from "@/views/home/ScrollToTop";
 import { projects } from "@/data/projects";
 import Link from 'next/link';
 

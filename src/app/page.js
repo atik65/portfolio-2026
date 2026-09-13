@@ -1,15 +1,15 @@
-import Navbar from "@/components/pages/home/Navbar";
-import Hero from "@/components/pages/home/Hero";
-import About from "@/components/pages/home/About";
-import MyServices from "@/components/pages/home/MyServices";
-import MyDevelopementProcess from "@/components/pages/home/MyDevelopementProcess";
-import FeaturedWorks from "@/components/pages/home/FeaturedWorks";
-import Skills from "@/components/pages/home/Skills";
-import ProfessionalExperience from "@/components/pages/home/ProfessionalExperience";
-import EducationAchievements from "@/components/pages/home/EducationCertification";
-import Contact from "@/components/pages/home/Contact";
-import Footer from "@/components/pages/home/Footer";
-import ScrollToTop from "@/components/pages/home/ScrollToTop";
+import Navbar from "@/views/home/Navbar";
+import Hero from "@/views/home/Hero";
+import About from "@/views/home/About";
+import MyServices from "@/views/home/MyServices";
+import MyDevelopementProcess from "@/views/home/MyDevelopementProcess";
+import FeaturedWorks from "@/views/home/FeaturedWorks";
+import Skills from "@/views/home/Skills";
+import ProfessionalExperience from "@/views/home/ProfessionalExperience";
+import EducationAchievements from "@/views/home/EducationCertification";
+import Contact from "@/views/home/Contact";
+import Footer from "@/views/home/Footer";
+import ScrollToTop from "@/views/home/ScrollToTop";
 
 export default function Home() {
   return (
