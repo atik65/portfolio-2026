@@ -3,6 +3,7 @@
 import React from "react";
 import { AppProgressProvider as ProgressProvider } from "@bprogress/next";
 import SmoothScroller from "./SmoothScroller";
+import { Toaster } from "@/components/ui/sonner";
 
 const CustomRootProvider = ({ children }) => {
   React.useEffect(() => {
@@ -18,6 +19,7 @@ const CustomRootProvider = ({ children }) => {
         shallowRouting
       >
         <SmoothScroller>{children}</SmoothScroller>
+        <Toaster theme="dark" position="bottom-right" />
       </ProgressProvider>
     </div>
   );

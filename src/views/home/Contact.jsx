@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import {
@@ -16,11 +17,51 @@ import {
   MessageCircle,
 } from "lucide-react";
 import { TextRepel } from "@/components/ui/text-repel";
+import { personalData } from "@/data/personalData";
 
 export default function Contact() {
   const containerRef = useRef(null);
   const headerRef = useRef(null);
   const contentRef = useRef(null);
+  const [sending, setSending] = useState(false);
+
+  // Free contact backend: Web3Forms (https://web3forms.com). Set NEXT_PUBLIC_WEB3FORMS_KEY.
+  // Without a key the form falls back to opening the visitor's mail client.
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    if (data.get("botcheck")) return; // honeypot
+    const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+    const name = data.get("name");
+    const email = data.get("email");
+    const subject = data.get("subject") || "Portfolio enquiry";
+    const message = data.get("message");
+
+    if (!key) {
+      window.location.href = `mailto:${personalData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}
+
+${name} (${email})`)}`;
+      return;
+    }
+
+    setSending(true);
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: key, name, email, subject, message, from_name: "iamatik.me portfolio" }),
+      });
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message);
+      toast.success("Message sent. I'll reply soon.");
+      form.reset();
+    } catch {
+      toast.error(`Couldn't send. Please email ${personalData.email} directly.`);
+    } finally {
+      setSending(false);
+    }
+  };
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -173,7 +214,7 @@ export default function Contact() {
 
             <form
               className="space-y-10 relative z-10"
-              onSubmit={(e) => e.preventDefault()}
+              onSubmit={handleSubmit}
             >
               <div className="space-y-8">
                 {/* Name */}
@@ -182,6 +223,9 @@ export default function Contact() {
                     <User className="w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"
+                      name="name"
+                      required
+                      aria-label="Name"
                       placeholder="Name"
                       className="bg-transparent border-none w-full text-white placeholder:text-white/20 focus:ring-0 focus:outline-none font-headline font-bold text-base"
                     />
@@ -194,6 +238,9 @@ export default function Contact() {
                     <Mail className="w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors" />
                     <input
                       type="email"
+                      name="email"
+                      required
+                      aria-label="Email address"
                       placeholder="Email Address"
                       className="bg-transparent border-none w-full text-white placeholder:text-white/20 focus:ring-0 focus:outline-none font-headline font-bold text-base"
                     />
@@ -206,6 +253,8 @@ export default function Contact() {
                     <CircleHelp className="w-5 h-5 text-white/20 group-focus-within:text-primary transition-colors" />
                     <input
                       type="text"
+                      name="subject"
+                      aria-label="Subject"
                       placeholder="Subject"
                       className="bg-transparent border-none w-full text-white placeholder:text-white/20 focus:ring-0 focus:outline-none font-headline font-bold text-base"
                     />
@@ -218,16 +267,23 @@ export default function Contact() {
                     <PenTool className="w-5 h-5 text-white/20 mt-1.5 group-focus-within:text-primary transition-colors" />
                     <textarea
                       rows="4"
-                      placeholder="How can we help you? Feel free to get in touch!"
+                      name="message"
+                      required
+                      aria-label="Message"
+                      placeholder="Tell me about the role or project"
                       className="bg-transparent border-none w-full text-white placeholder:text-white/20 focus:ring-0 focus:outline-none font-headline font-bold text-base resize-none"
                     ></textarea>
                   </div>
                 </div>
               </div>
 
-              <button className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-black font-headline font-black rounded-full hover:shadow-[0_0_40px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 group text-sm uppercase tracking-widest">
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
+              <button
+                type="submit"
+                disabled={sending}
+                className="inline-flex items-center gap-3 px-10 py-5 bg-primary text-black font-headline font-black rounded-full hover:shadow-[0_0_40px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 group text-sm uppercase tracking-widest disabled:opacity-60">
                 <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                Get In Touch
+                {sending ? "Sending..." : "Send Message"}
               </button>
             </form>
           </div>
