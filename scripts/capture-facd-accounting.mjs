@@ -25,6 +25,25 @@ const PAGES = [
 ];
 
 /** Blur every text element that sits in the same horizontal band as a given column header. */
+/** Blur every value in the data table (everything under the header row, except pagination and buttons). */
+async function blurTableBody(page) {
+  await page.evaluate(() => {
+    const heads = [...document.querySelectorAll("th, [role=columnheader]")];
+    if (!heads.length) return;
+    const hdrBottom = Math.max(...heads.map((h) => h.getBoundingClientRect().bottom));
+    const leaves = [...document.querySelectorAll("body *")].filter(
+      (e) => (e.children.length === 0 && e.textContent.trim()) || e.tagName === "IMG" || e.tagName === "svg",
+    );
+    for (const e of leaves) {
+      const r = e.getBoundingClientRect();
+      if (r.top <= hdrBottom || r.left < 270 || r.width === 0) continue;
+      if (e.closest("button, [role=combobox], select, nav, aside")) continue;
+      if (/^(showing|rows per page|page \d)/i.test(e.textContent.trim())) continue;
+      e.style.filter = "blur(6px)";
+    }
+  });
+}
+
 async function blurColumns(page, headers) {
   if (!headers.length) return;
   await page.evaluate((heads) => {
@@ -65,6 +84,7 @@ for (const [name, route, blur] of PAGES) {
   await page.goto(BASE + route, { waitUntil: "networkidle", timeout: 60000 });
   await page.waitForTimeout(3500);
   await blurColumns(page, blur);
+  await blurTableBody(page);
   const buf = await page.screenshot({ type: "png" });
   const file = path.join(OUT, `${name}.webp`);
   await sharp(buf).resize({ width: 1600 }).webp({ quality: 80 }).toFile(file);

@@ -18,13 +18,27 @@ fs.mkdirSync(OUT, { recursive: true });
 // [file name, route, column headers to blur]
 const PAGES = [
   ["admin-dashboard", "/", []],
-  ["admin-events", "/events", []],
+  ["admin-events", "/events", [], ["Merritt Simon"]],
   ["admin-reports", "/reports-analytics", []],
   ["admin-members", "/membership", ["Member Details"]],
   ["admin-sponsors", "/sponsor-subscriptions", ["User"]],
 ];
 
 /** Blur every text element that sits in the same horizontal band as a given column header. */
+/** Blur whole table rows that contain any of the given texts. */
+async function blurRows(page, texts) {
+  if (!texts.length) return;
+  await page.evaluate((list) => {
+    for (const t of list) {
+      const el = [...document.querySelectorAll("body *")].find(
+        (e) => e.children.length === 0 && e.textContent.trim() === t,
+      );
+      const row = el && el.closest("tr, [role=row]");
+      if (row) row.style.filter = "blur(7px)";
+    }
+  }, texts);
+}
+
 async function blurColumns(page, headers) {
   if (!headers.length) return;
   await page.evaluate((heads) => {
@@ -61,10 +75,11 @@ await page.fill("input[name=password]", process.env.ADMIN_PASSWORD);
 await page.click("button[type=submit]");
 await page.waitForTimeout(6000);
 
-for (const [name, route, blur] of PAGES) {
+for (const [name, route, blur, rows = []] of PAGES) {
   await page.goto(BASE + route, { waitUntil: "networkidle", timeout: 60000 });
   await page.waitForTimeout(3500);
   await blurColumns(page, blur);
+  await blurRows(page, rows);
   const buf = await page.screenshot({ type: "png" });
   const file = path.join(OUT, `${name}.webp`);
   await sharp(buf).resize({ width: 1600 }).webp({ quality: 80 }).toFile(file);
