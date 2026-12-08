@@ -50,7 +50,19 @@ ${name} (${email})`)}`;
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: key, name, email, subject, message, from_name: "iamatik.me portfolio" }),
+        body: JSON.stringify({
+          access_key: key,
+          name,
+          email,
+          replyto: email, // hitting Reply in Gmail answers the visitor directly
+          subject: `[Portfolio] ${subject} (from ${name})`,
+          message: `${message}
+
+--
+From: ${name} <${email}>
+Sent via iamatik.me contact form`,
+          from_name: "iamatik.me Portfolio",
+        }),
       });
       const json = await res.json();
       if (!json.success) throw new Error(json.message);
