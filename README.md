@@ -1,81 +1,44 @@
-# Luminescent Kinetic Portfolio — 2026
+# Atik: Portfolio
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge&logo=vercel)](https://atik-dev.vercel.app/)
-[![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React-19-blue?style=for-the-badge&logo=react)](https://reactjs.org/)
-[![GSAP](https://img.shields.io/badge/GSAP-3.12-green?style=for-the-badge&logo=greensock)](https://greensock.com/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-CSS-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+Personal portfolio of **Md. Atikul Islam Atik**, full-stack software engineer. Live at [iamatik.me](https://iamatik.me).
 
-A premium, high-performance portfolio website for **Md. Atikul Islam Atik (Software Engineer)**. Built with a focus on surgical precision, cinematic animations, and a sophisticated glassmorphic aesthetic.
+Built with Next.js 16 (App Router, static generation), React 19, Tailwind CSS 4, GSAP and Lenis.
 
-## 🚀 Live Overview
-**Global Access:** [https://atik-dev.vercel.app/](https://atik-dev.vercel.app/)
+## Structure
 
-## ✨ Key Features
-- **Cinematic Experience:** High-end GSAP animations including 3D text reveals, staggered entrances, and physics-based interactions.
-- **Data-Driven Architecture:** A centralized "Single Source of Truth" in `src/data/` for all personal information, experience, and projects.
-- **Scroll Spy Navigation:** Real-time section tracking with an intelligent, floating navbar.
-- **High-Performance Smooth Scroll:** Seamless navigation across all pages using native-like smooth scroll logic.
-- **Premium Glassmorphism:** A tailored UI design system utilizing sophisticated backdrop blurs, subtle gradients, and surgical border layouts.
-- **Mobile Optimized:** A fully responsive experience with an ergonomic mobile drawer and touch-optimized interactions.
-
-## 📂 Project Architecture
-
-The project follows a modular, scalable architecture designed for easy maintenance and expansion:
-
-```bash
-portfolio-2026/
-├── public/              # Static assets (images, fonts, icons)
-├── src/
-│   ├── app/            # Next.js App Router (Layouts, Routing, Metadata)
-│   ├── components/
-│   │   ├── pages/      # Page-specific components (Home, Project Details)
-│   │   ├── global/     # Shared components (Navbar, Footer, ScrollToTop)
-│   │   └── ui/         # Shadcn/UI atom components (Sheet, Button, etc.)
-│   ├── data/           # CENTRAL DATA STORE (personalData.js, projects.js)
-│   ├── lib/            # Utility functions and shared logic
-│   └── styles/         # Global CSS and Tailwind configurations
-├── tailwind.config.mjs  # Custom theme and design token definitions
-└── package.json        # Dependencies (GSAP, Lucide, Framer Motion, etc.)
+```
+src/app/                 routes, metadata, sitemap, robots, OG image
+src/views/home/          home sections (Hero, FeaturedWorks, EngineeringDepth, ...) and the case-study page
+src/components/portfolio ProjectVisual, FlowDiagram
+src/data/                single source of truth: personalData.js, projects.js
+public/images/projects/  screenshots per project (WebP)
+public/videos/           silent demo loops
+public/resume.pdf        generated from resume/resume.html
+scripts/                 capture-screenshots.mjs, make-demo-clip.py, build-resume.mjs
 ```
 
-## 🛠️ Tech Stack
-- **Framework:** Next.js 15 (App Router)
-- **Library:** React 19
-- **Animations:** GSAP (ScrollTrigger, Timeline), Framer Motion
-- **Styling:** Tailwind CSS (Vanilla CSS variables for tokens)
-- **Icons:** Lucide React
-- **Components:** Radix UI / Shadcn UI
-- **Deployment:** Vercel
+All content lives in `src/data/`. Add a project by adding an entry to `projects.js`; the case-study page, sitemap and cards are generated from it.
 
-## 🛠️ Getting Started
+## Develop
 
-1. **Clone the repository:**
-   ```bash
-   git clone https://github.com/atik65/portfolio-2026.git
-   ```
+```bash
+pnpm install
+pnpm dev
+```
 
-2. **Install dependencies:**
-   ```bash
-   npm install
-   # or
-   pnpm install
-   ```
+Copy `demo.env` to `.env.local`. Contact form: create a free key at [web3forms.com](https://web3forms.com) and set `NEXT_PUBLIC_WEB3FORMS_KEY`. Without it the form opens the visitor's mail client.
 
-3. **Run the development server:**
-   ```bash
-   npm run dev
-   # or
-   pnpm dev
-   ```
+## Maintenance scripts
 
-4. **Build for production:**
-   ```bash
-   npm run build
-   ```
+```bash
+# screenshots from public live sites (needs playwright-core + a Chromium build)
+CHROME_PATH=/path/to/chrome node scripts/capture-screenshots.mjs [project-slug]
 
-## 📄 License
-This project is personal intellectual property. Feel free to explore the code, but please provide credit if used for inspiration.
+# resume PDF from resume/resume.html
+CHROME_PATH=/path/to/chrome node scripts/build-resume.mjs
 
----
-Created with 💚 by [Md. Atikul Islam Atik](https://github.com/atik65)
+# short silent highlight loop from a long screen recording (PyAV + Pillow)
+python scripts/make-demo-clip.py in.mp4 public/videos/out.mp4 poster.jpg 60:12 200:12
+```
+
+Only capture public pages. Never commit screenshots that show real user, patient or applicant data.
