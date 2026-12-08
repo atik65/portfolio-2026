@@ -1,43 +1,42 @@
-"use client";
-
-import React from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import { notFound } from "next/navigation";
 import Navbar from "@/views/home/Navbar";
 import Footer from "@/views/home/Footer";
-import ProjectDetails from "@/views/home/ProjectDetails";
+import ProjectCaseStudy from "@/views/home/ProjectCaseStudy";
 import ScrollToTop from "@/views/home/ScrollToTop";
 import { projects } from "@/data/projects";
-import Link from 'next/link';
+import { SITE_URL, personalData } from "@/data/personalData";
 
-export default function ProjectPage() {
-  const params = useParams();
-  const router = useRouter();
-  const slug = params.slug;
-  
+export function generateStaticParams() {
+  return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
+  if (!project) return {};
+  const title = `${project.title}: ${project.kind}`;
+  return {
+    title,
+    description: project.tagline,
+    alternates: { canonical: `${SITE_URL}/projects/${project.slug}` },
+    openGraph: {
+      title: `${title} | ${personalData.fullName}`,
+      description: project.tagline,
+      url: `${SITE_URL}/projects/${project.slug}`,
+      type: "article",
+    },
+  };
+}
 
-  if (!project) {
-    return (
-      <div className="min-h-screen bg-black flex flex-col items-center justify-center text-white text-center px-6">
-        <h1 className="text-6xl font-headline font-black mb-6 tracking-tighter">404</h1>
-        <p className="text-white/40 mb-12 font-medium max-w-sm">The project you're looking for doesn't exist or has been moved.</p>
-        <Link 
-          href="/" 
-          className="px-8 py-4 rounded-full bg-primary text-black font-headline font-black hover:shadow-[0_0_30px_rgba(29,185,84,0.4)] transition-all"
-        >
-          Return Home
-        </Link>
-      </div>
-    );
-  }
+export default async function ProjectPage({ params }) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) notFound();
 
   return (
     <main className="bg-black">
       <Navbar />
-      <ProjectDetails 
-        project={project} 
-        onBack={() => router.push('/#work')} 
-      />
+      <ProjectCaseStudy project={project} />
       <Footer />
       <ScrollToTop />
     </main>

@@ -40,35 +40,28 @@ export default function Navbar() {
   const router = useRouter();
 
   const navLinks = [
-    // { href: "/", id: "home", label: "Home", icon: Home },
-    { href: "/#about", id: "about", label: "About", icon: User },
-    { href: "/#services", id: "services", label: "Services", icon: Briefcase },
+    { href: "/#work", id: "work", label: "Work", icon: Briefcase },
+    { href: "/#experience", id: "experience", label: "Experience", icon: Medal },
     {
-      href: "/#portfolio",
+      href: "/#skills",
       id: "portfolio",
-      label: "Portfolio",
+      label: "More",
       hasDropdown: true,
       icon: FolderOpen,
     },
+    { href: "/#about", id: "about", label: "About", icon: User },
     { href: "/#contact", id: "contact", label: "Contact", icon: Mail },
   ];
 
   const portfolioItems = [
-    { label: "Skills", icon: Code, href: "/#skills", id: "skills" },
-    { label: "Work", icon: LayoutGrid, href: "/#work", id: "work" },
-    {
-      label: "Experience",
-      icon: Medal,
-      href: "/#experience",
-      id: "experience",
-    },
+    { label: "Engineering Depth", icon: Code, href: "/#depth", id: "depth" },
+    { label: "Skills", icon: LayoutGrid, href: "/#skills", id: "skills" },
     {
       label: "Education",
       icon: GraduationCap,
       href: "/#education",
       id: "education",
     },
-    { label: "Process", icon: Briefcase, href: "/#process", id: "process" },
   ];
 
   // Smooth scroll handler
@@ -110,12 +103,11 @@ export default function Navbar() {
     const sections = [
       "home",
       "about",
-      "services",
+      "depth",
       "skills",
       "work",
       "experience",
       "education",
-      "process",
       "contact",
     ];
     sections.forEach((id) => {
@@ -334,7 +326,7 @@ export default function Navbar() {
                 {/* Nav Links Card */}
                 <div className="bg-white/5 border border-white/10 rounded-[32px] p-4 flex flex-col">
                   {navLinks.map((link, idx) => {
-                    const isPortfolio = link.label === "Portfolio";
+                    const isPortfolio = Boolean(link.hasDropdown);
                     const isActive =
                       activeSection === link.id ||
                       (isPortfolio &&

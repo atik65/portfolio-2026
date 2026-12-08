@@ -1,11 +1,10 @@
 import Navbar from "@/views/home/Navbar";
 import Hero from "@/views/home/Hero";
-import About from "@/views/home/About";
-import MyServices from "@/views/home/MyServices";
-import MyDevelopementProcess from "@/views/home/MyDevelopementProcess";
 import FeaturedWorks from "@/views/home/FeaturedWorks";
-import Skills from "@/views/home/Skills";
+import EngineeringDepth from "@/views/home/EngineeringDepth";
 import ProfessionalExperience from "@/views/home/ProfessionalExperience";
+import Skills from "@/views/home/Skills";
+import About from "@/views/home/About";
 import EducationAchievements from "@/views/home/EducationCertification";
 import Contact from "@/views/home/Contact";
 import Footer from "@/views/home/Footer";
@@ -16,12 +15,11 @@ export default function Home() {
     <>
       <Navbar />
       <Hero />
-      <About />
-      <MyServices />
-      <MyDevelopementProcess />
       <FeaturedWorks />
-      <Skills />
+      <EngineeringDepth />
       <ProfessionalExperience />
+      <Skills />
+      <About />
       <EducationAchievements />
       <Contact />
       <Footer />
