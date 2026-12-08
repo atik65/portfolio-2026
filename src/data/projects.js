@@ -119,7 +119,7 @@ export const projects = [
     employer: "Soft Valley",
     role: "Primary frontend engineer",
     ownership:
-      "Scaffolded and built the public website, member portal and admin panel; backend built by teammates.",
+      "Scaffolded and built the public website, member portal and admin panel. The backend and the accounting panel were team builds.",
     live: "https://www.facdcab.org",
     privateRepo: true,
     metrics: [
@@ -186,8 +186,11 @@ export const projects = [
       img("facd-cab-expo-platform", "admin-events", "Event management with stall categories and purchases"),
       img("facd-cab-expo-platform", "admin-members", "Membership management (member details blurred)"),
       img("facd-cab-expo-platform", "admin-sponsors", "Sponsor badge subscriptions (names blurred)"),
-      img("facd-cab-expo-platform", "events", "Events listing"),
-      img("facd-cab-expo-platform", "about", "About and committees"),
+      img("facd-cab-expo-platform", "accounting-income", "Accounting panel: income, auto-posted from stall bookings and subscriptions"),
+      img("facd-cab-expo-platform", "accounting-invoices", "Accounting panel: invoices"),
+      img("facd-cab-expo-platform", "accounting-expenses", "Accounting panel: expenses"),
+      img("facd-cab-expo-platform", "accounting-transfers", "Accounting panel: bank and cash transfers"),
+      img("facd-cab-expo-platform", "accounting-tasks", "Accounting panel: team tasks"),
     ],
     cover: "stall-map",
     mobile: "cover-mobile",

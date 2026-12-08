@@ -20,14 +20,7 @@ const OUT = path.resolve("public/images/projects");
 
 const SITES = {
   "facd-cab-expo-platform": {
-    base: "https://www.facdcab.org",
-    pages: [
-      ["cover", "/"],
-      ["events", "/events"],
-      ["about", "/about"],
-      ["verify", "/verify"],
-      ["news", "/news-blogs"],
-    ],
+    [], // list/about/news pages are mostly empty hero space; only the stall map is useful
     discover: async (page, base, shoot) => {
       // Event cards are click handlers (no <a>), so click the first card to learn its slug.
       for (const x of [340, 800, 1260]) {
@@ -111,6 +104,7 @@ for (const [slug, cfg] of Object.entries(SITES)) {
   }
   if (cfg.discover) { try { await cfg.discover(desktop, cfg.base, shoot); } catch (e) { console.log("discover FAIL", e.message.slice(0, 80)); } }
   await desktop.close();
+  if (!cfg.pages.length) continue;
   const mob = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true });
   try { await shoot(mob, cfg.base + cfg.pages[0][1], "cover", 2500, true); } catch (e) { console.log("FAIL mobile", slug); }
   await mob.close();
