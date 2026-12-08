@@ -141,21 +141,21 @@ export default function About() {
   }, []);
 
   const stats = [
-    { label: "Years Experience", value: "2", icon: Sparkles },
-    { label: "Major Projects", value: "20", icon: Code },
-    { label: "Stack Proficiency", value: "15", icon: Zap },
+    { label: "Years Experience", value: "3+", icon: Sparkles },
+    { label: "Products Shipped", value: "20+", icon: Code },
+    { label: "Languages Shipped (EN/BN/FR/AR)", value: "4", icon: Globe },
     { label: "Academic CGPA", value: "3.94 / 4.00", icon: GraduationCap },
   ];
 
   const personalInfo = [
-    { label: "First Name", value: personalData.firstName },
-    { label: "Last Name", value: personalData.nickname },
-    { label: "Role", value: personalData.role },
-    { label: "Nationality", value: "Bangladeshi" },
+    { label: "Name", value: personalData.fullName },
+    { label: "Role", value: `${personalData.role} (Full-stack)` },
+    { label: "Based in", value: personalData.location },
+    { label: "Availability", value: personalData.availability },
     { label: "Email", value: personalData.email },
-    { label: "Address", value: personalData.location },
-    { label: "Experience", value: "2+ Years" },
-    { label: "Language", value: "Bangla, English" },
+    { label: "Experience", value: "3+ Years" },
+    { label: "Education", value: "BSc CSE, University of Asia Pacific" },
+    { label: "Languages", value: "Bangla, English" },
   ];
 
   return (
@@ -198,7 +198,7 @@ export default function About() {
               className="absolute -bottom-6 right-2 lg:-bottom-8 lg:-right-8 z-20 bg-primary p-5 md:p-8 rounded-[24px] md:rounded-[32px] shadow-[0_20px_50px_rgba(29,185,84,0.3)] hover:scale-105 transition-transform duration-500 cursor-pointer"
             >
               <p className="text-black font-headline font-black text-2xl md:text-4xl italic leading-none">
-                2<br />
+                3+<br />
                 <span className="text-[10px] md:text-sm font-bold uppercase tracking-widest opacity-60">
                   Years XP
                 </span>
@@ -248,17 +248,24 @@ export default function About() {
               </div>
 
               <h2 className="text-3xl md:text-5xl lg:text-7xl font-headline font-black text-white tracking-tighter leading-[1.1]">
-                <TextRepel text="Engineering" />{" "}
+                <TextRepel text="Reliable" />{" "}
                 <span className="text-primary italic">
-                  <TextRepel text="Modern" />
+                  <TextRepel text="Software," />
                 </span>{" "}
                 <br className="hidden lg:block" />
-                <TextRepel text="Software Solutions" />
+                <TextRepel text="Real Impact" />
               </h2>
 
-              <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0">
-                {personalData.about.long}
-              </p>
+              <div className="space-y-4 max-w-xl mx-auto lg:mx-0">
+                {personalData.about.long.map((para, i) => (
+                  <p
+                    key={i}
+                    className="text-white/50 text-base md:text-lg leading-relaxed"
+                  >
+                    {para}
+                  </p>
+                ))}
+              </div>
             </div>
 
             {/* Personal Info Grid */}
@@ -278,11 +285,16 @@ export default function About() {
               ))}
             </div>
 
-            <p className="text-white/40 text-sm md:text-base leading-relaxed max-w-xl italic text-center lg:text-left mx-auto lg:mx-0">
-              "Transforming ideas into scalable, performant apps for real-world
-              impact. My mission is to bridge creative design with technical
-              precision."
-            </p>
+            <div className="flex flex-wrap gap-2 justify-center lg:justify-start">
+              {personalData.about.highlights.map((h) => (
+                <span
+                  key={h}
+                  className="px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-semibold"
+                >
+                  {h}
+                </span>
+              ))}
+            </div>
           </div>
         </div>
       </div>

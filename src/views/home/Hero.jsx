@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { ArrowRight, Download } from "lucide-react";
+import { ArrowRight, Download, Mail } from "lucide-react";
 import { personalData } from "@/data/personalData";
 
 export default function Hero() {
@@ -65,27 +65,6 @@ export default function Hero() {
           "-=0.6",
         );
 
-      // Text Swapping Animation (Modern <-> Scalable)
-      const words = gsap.utils.toArray(".swap-word");
-      const wordTl = gsap.timeline({ repeat: -1 });
-
-      words.forEach((word, i) => {
-        wordTl
-          .to(word, {
-            y: 0,
-            opacity: 1,
-            duration: 0.8,
-            ease: "expo.out",
-          })
-          .to(word, {
-            y: -50,
-            opacity: 0,
-            duration: 0.8,
-            ease: "expo.in",
-            delay: 2,
-          });
-      });
-
       // MODULE D: Background Ambient Motion
       gsap.to(bgGlowRef.current, {
         scale: 1.1,
@@ -132,7 +111,7 @@ export default function Hero() {
     <main
       id="home"
       ref={heroRef}
-      className="relative min-h-screen flex flex-col items-center justify-center pt-24 px-6 overflow-hidden bg-black"
+      className="relative min-h-screen flex flex-col items-center justify-center pt-28 pb-32 px-6 overflow-hidden bg-black"
     >
       {/* Background Ambience */}
       <div
@@ -151,37 +130,27 @@ export default function Hero() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8"
         >
           <p className="font-label text-[18px] tracking-tight text-white/60 font-medium">
-            I am {personalData.fullName}. A {personalData.role}.
+            {personalData.fullName} · {personalData.role}
           </p>
         </div>
 
         {/* Main Headline */}
         <h1
           ref={headlineRef}
-          className="font-headline text-5xl md:text-7xl lg:text-[88px] font-black tracking-tight leading-[1.05] mb-8 text-white"
+          className="font-headline text-4xl sm:text-5xl md:text-7xl lg:text-[80px] font-black tracking-tight leading-[1.05] mb-8 text-white"
         >
-          Engineering{" "}
-          <div className="inline-block relative h-[1em] overflow-hidden align-bottom">
-            <span className="swap-word block opacity-0 translate-y-[50px]">
-              Scalable
-            </span>
-            <span className="swap-word absolute top-0 left-0 opacity-0 translate-y-[50px]">
-              Modern
-            </span>
-          </div>{" "}
-          <br />
+          I build software that handles{" "}
           <span className="bg-gradient-to-r from-white via-primary/80 to-primary bg-clip-text text-transparent italic pr-2">
-            Software Solutions
+            real traffic.
           </span>
         </h1>
 
         {/* Sub-headline */}
         <p
           ref={subheadlineRef}
-          className="font-body text-base md:text-[17px] text-white/50 max-w-2xl mx-auto mb-12 leading-relaxed tracking-tight"
+          className="font-body text-base md:text-[17px] text-white/60 max-w-2xl mx-auto mb-10 leading-relaxed tracking-tight"
         >
-          Transforming ideas into scalable, performant apps for real-world
-          impact.
+          {personalData.about.short}
         </p>
 
         {/* Action Buttons */}
@@ -190,24 +159,45 @@ export default function Hero() {
           className="flex flex-col sm:flex-row items-center justify-center gap-5"
         >
           <a
-            href={personalData.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group px-8 py-4 bg-primary rounded-full text-on-primary font-extra-bold uppercase text-[11px] tracking-widest flex items-center gap-2 hover:shadow-[0_0_30px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 font-bold cursor-pointer"
+            href="#work"
+            className="group px-8 py-4 bg-primary rounded-full text-on-primary uppercase text-[11px] tracking-widest flex items-center gap-2 hover:shadow-[0_0_30px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 font-bold cursor-pointer"
           >
-            View My Projects
+            View Case Studies
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </a>
           <a
             href={personalData.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-8 py-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-full text-white font-extra-bold uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all duration-300 active:scale-95 flex items-center gap-2 font-bold cursor-pointer"
+            download="Atikul-Islam-Atik-Resume.pdf"
+            className="px-8 py-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-full text-white uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all duration-300 active:scale-95 flex items-center gap-2 font-bold cursor-pointer"
           >
             <Download className="w-[18px] h-[18px]" />
             Download Resume
           </a>
+          <a
+            href={`mailto:${personalData.email}`}
+            className="px-8 py-4 rounded-full text-white/70 uppercase text-[11px] tracking-widest hover:text-primary transition-all duration-300 flex items-center gap-2 font-bold cursor-pointer"
+          >
+            <Mail className="w-[18px] h-[18px]" />
+            Email Me
+          </a>
         </div>
+
+        {/* Proof strip */}
+        <dl className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+          {personalData.metrics.map((m) => (
+            <div
+              key={m.label}
+              className="rounded-2xl bg-white/[0.04] border border-white/10 px-4 py-5 backdrop-blur-sm"
+            >
+              <dt className="font-headline font-black text-2xl md:text-3xl text-primary">
+                {m.value}
+              </dt>
+              <dd className="mt-1 text-[11px] md:text-xs text-white/55 leading-snug">
+                {m.label}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* Scroll Indicator */}
