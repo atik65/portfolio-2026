@@ -93,9 +93,20 @@ export const projects = [
       "dnd-kit",
       "Docker",
     ],
-    gallery: [],
-    note: "Public screenshots of the live site and admin panel are being prepared.",
-  },
+    gallery: [
+      img("embassy-bangladesh-paris", "appointments", "Appointments list (applicant names blurred)"),
+      img("embassy-bangladesh-paris", "slots", "Slot management: working days, office hours, off-days and special on-days"),
+      img("embassy-bangladesh-paris", "kiosk", "Self-service check-in kiosk"),
+      img("embassy-bangladesh-paris", "display-board", "Lobby display board with live queue"),
+      img("embassy-bangladesh-paris", "service-desk", "Service desk: call next, recall, waiting queue"),
+      img("embassy-bangladesh-paris", "cms", "Schema-driven CMS for every public page"),
+      img("embassy-bangladesh-paris", "categories", "Service categories and required documents"),
+    ],
+    cover: "slots",
+    video: "/videos/embassy-kiosk-demo.mp4",
+    videoPoster: "/images/projects/embassy-bangladesh-paris/kiosk-poster.jpg",
+    videoCaption:
+      "Self-service check-in kiosk: QR scan, appointment selection, token slip, and walk-in instant appointment. Test data only.",
 
   {
     slug: "facd-cab-expo-platform",
