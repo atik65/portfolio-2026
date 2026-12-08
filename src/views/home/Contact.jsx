@@ -190,6 +190,19 @@ ${name} (${email})`)}`;
             </div>
 
             {/* Social Icons */}
+            {personalData.calendar && (
+              <div className="contact-info-item pt-10">
+                <a
+                  href={personalData.calendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-3 px-7 py-4 rounded-full border border-primary/40 text-primary font-headline font-bold text-sm uppercase tracking-widest hover:bg-primary/10 transition-colors"
+                >
+                  Book a 30-min call
+                </a>
+              </div>
+            )}
+
             <div className="contact-info-item flex items-center gap-4 pt-12">
               {[
                 { icon: Github, href: "https://github.com/atik65" },

@@ -20,7 +20,7 @@ export const personalData = {
   linkedin: "https://linkedin.com/in/atik65",
   whatsapp: "https://wa.me/8801790631785",
   resume: "/resume.pdf",
-  calendar: "", // add a Cal.com / Calendly link to enable the "Book a call" button
+  calendar: "https://cal.com/md.-atikul-islam-atik-l1ccco/30min",
 
   about: {
     short:

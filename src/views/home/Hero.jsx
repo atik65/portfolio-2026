@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { ArrowRight, Download, Mail } from "lucide-react";
+import { ArrowRight, Download, Mail, CalendarDays } from "lucide-react";
 import { personalData } from "@/data/personalData";
 
 export default function Hero() {
@@ -173,6 +173,17 @@ export default function Hero() {
             <Download className="w-[18px] h-[18px]" />
             Download Resume
           </a>
+          {personalData.calendar && (
+            <a
+              href={personalData.calendar}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-4 bg-white/5 border border-white/10 backdrop-blur-md rounded-full text-white uppercase text-[11px] tracking-widest hover:bg-white/10 transition-all duration-300 active:scale-95 flex items-center gap-2 font-bold cursor-pointer"
+            >
+              <CalendarDays className="w-[18px] h-[18px]" />
+              Book a Call
+            </a>
+          )}
           <a
             href={`mailto:${personalData.email}`}
             className="px-8 py-4 rounded-full text-white/70 uppercase text-[11px] tracking-widest hover:text-primary transition-all duration-300 flex items-center gap-2 font-bold cursor-pointer"
