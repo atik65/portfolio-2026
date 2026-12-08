@@ -18,7 +18,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // [file name, route, column headers to blur]
 const PAGES = [
   ["admin-dashboard", "/", []],
-  ["admin-events", "/events", [], ["Merritt Simon"]],
+  ["admin-events", "/events", [], ["Merritt Simon", "test event"]],
   ["admin-reports", "/reports-analytics", []],
   ["admin-members", "/membership", ["Member Details"]],
   ["admin-sponsors", "/sponsor-subscriptions", ["User"]],
