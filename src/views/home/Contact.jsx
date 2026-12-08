@@ -25,47 +25,39 @@ export default function Contact() {
   const contentRef = useRef(null);
   const [sending, setSending] = useState(false);
 
-  // Free contact backend: Web3Forms (https://web3forms.com). Set NEXT_PUBLIC_WEB3FORMS_KEY.
-  // Without a key the form falls back to opening the visitor's mail client.
+  // Sends through /api/contact (Resend). If the server has no key configured yet,
+  // fall back to opening the visitor's mail client so a message is never lost.
   const handleSubmit = async (e) => {
     e.preventDefault();
     const form = e.currentTarget;
     const data = new FormData(form);
-    if (data.get("botcheck")) return; // honeypot
-    const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
-    const name = data.get("name");
-    const email = data.get("email");
-    const subject = data.get("subject") || "Portfolio enquiry";
-    const message = data.get("message");
-
-    if (!key) {
-      window.location.href = `mailto:${personalData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${message}
-
-${name} (${email})`)}`;
-      return;
-    }
+    const payload = {
+      name: data.get("name"),
+      email: data.get("email"),
+      subject: data.get("subject"),
+      message: data.get("message"),
+      botcheck: data.get("botcheck"),
+    };
 
     setSending(true);
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: key,
-          name,
-          email,
-          replyto: email, // hitting Reply in Gmail answers the visitor directly
-          subject: `[Portfolio] ${subject} (from ${name})`,
-          message: `${message}
-
---
-From: ${name} <${email}>
-Sent via iamatik.me contact form`,
-          from_name: "iamatik.me Portfolio",
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
       });
-      const json = await res.json();
-      if (!json.success) throw new Error(json.message);
+      if (res.status === 503) {
+        const subject = payload.subject || "Portfolio enquiry";
+        window.location.href = `mailto:${personalData.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`${payload.message}
+
+${payload.name} (${payload.email})`)}`;
+        return;
+      }
+      if (res.status === 429) {
+        toast.error("Too many messages. Please try again in a few minutes.");
+        return;
+      }
+      if (!res.ok) throw new Error("send failed");
       toast.success("Message sent. I'll reply soon.");
       form.reset();
     } catch {

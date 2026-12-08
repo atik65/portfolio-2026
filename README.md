@@ -26,7 +26,7 @@ pnpm install
 pnpm dev
 ```
 
-Copy `demo.env` to `.env.local`. Contact form: create a free key at [web3forms.com](https://web3forms.com) and set `NEXT_PUBLIC_WEB3FORMS_KEY`. Without it the form opens the visitor's mail client.
+Copy `demo.env` to `.env.local`. The contact form sends through `/api/contact` using [Resend](https://resend.com): verify the `iamatik.me` domain, then set `RESEND_API_KEY` (and optionally `CONTACT_FROM` / `CONTACT_TO`). Without a key the form opens the visitor's mail client.
 
 ## Maintenance scripts
 
