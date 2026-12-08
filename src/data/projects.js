@@ -181,6 +181,11 @@ export const projects = [
     ],
     gallery: [
       img("facd-cab-expo-platform", "stall-map", "Interactive floor plan: 86 stalls, all booked"),
+      img("facd-cab-expo-platform", "admin-reports", "Admin reports and analytics"),
+      img("facd-cab-expo-platform", "admin-dashboard", "Admin dashboard"),
+      img("facd-cab-expo-platform", "admin-events", "Event management with stall categories and purchases"),
+      img("facd-cab-expo-platform", "admin-members", "Membership management (member details blurred)"),
+      img("facd-cab-expo-platform", "admin-sponsors", "Sponsor badge subscriptions (names blurred)"),
       img("facd-cab-expo-platform", "events", "Events listing"),
       img("facd-cab-expo-platform", "verify", "Public agency verification"),
       img("facd-cab-expo-platform", "about", "About and committees"),
