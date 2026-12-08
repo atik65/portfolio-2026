@@ -81,63 +81,14 @@ export function GithubCalendar({
   className,
   showTotal = true,
   colorSchema = "green",
+  data, // { totalContributions, contributions: weeks[] } fetched on the server
 }) {
-  const [data, setData] = React.useState(null);
-  const [loading, setLoading] = React.useState(true);
-  const [error, setError] = React.useState(null);
   const [hoveredDate, setHoveredDate] = React.useState(null);
   const [hoveredCount, setHoveredCount] = React.useState(null);
   const [mousePos, setMousePos] = React.useState({ x: 0, y: 0 });
 
-  React.useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(
-          `https://github-contributions-api.deno.dev/${username}.json`,
-        );
-        if (!response.ok) {
-          throw new Error("Failed to fetch GitHub data");
-        }
-        const jsonData = await response.json();
-        setData(jsonData);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "An error occurred");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    if (username) {
-      fetchData();
-    }
-  }, [username]);
-
-  if (error) {
-    return (
-      <div
-        className={cn(
-          "p-4 rounded-lg border border-red-200 bg-red-50 text-red-500 text-sm",
-          className,
-        )}
-      >
-        Error: {error}
-      </div>
-    );
-  }
-
-  if (loading) {
-    return (
-      <div
-        className={cn(
-          "w-full h-32 animate-pulse bg-zinc-100 dark:bg-zinc-800 rounded-xl",
-          className,
-        )}
-      />
-    );
-  }
-
   const weeks = data?.contributions || [];
+  if (!weeks.length) return null;
 
   return (
     <div className={cn("w-full max-w-full flex flex-col gap-4", className)}>
@@ -158,7 +109,7 @@ export function GithubCalendar({
             <span className="font-semibold text-sm">@{username}</span>
           </div>
           <span className="text-sm text-muted-foreground">
-            {data?.totalContributions} contributions in the last year
+            {data?.totalContributions?.toLocaleString("en-US")} contributions in the last year
           </span>
         </div>
       )}
@@ -198,6 +149,9 @@ export function GithubCalendar({
             className="flex flex-col gap-[4px] sm:gap-[3px] w-[19px]"
           >
             {week.map((day, dayIndex) => {
+              if (!day.date) {
+                return <div key={`pad-${dayIndex}`} className="w-full aspect-square" />;
+              }
               const isGlowing =
                 variant === "city-lights" && day.contributionCount > 0;
               const isMinimal = variant === "minimal";

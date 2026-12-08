@@ -8,7 +8,7 @@ import { personalData } from "@/data/personalData";
 import { TextRepel } from "@/components/ui/text-repel";
 import { GithubCalendar } from "@/components/ui/github-calendar";
 
-export default function Skills() {
+export default function Skills({ contributions }) {
   const containerRef = useRef(null);
   const headerRef = useRef(null);
   const gridRef = useRef(null);
@@ -102,7 +102,7 @@ export default function Skills() {
         </div>
 
         <div className="mt-12 flex justify-center">
-          <GithubCalendar variant="minimal" username="atik65" />
+          <GithubCalendar variant="minimal" username="atik65" data={contributions} />
         </div>
       </div>
     </section>

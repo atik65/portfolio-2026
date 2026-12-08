@@ -9,8 +9,12 @@ import EducationAchievements from "@/views/home/EducationCertification";
 import Contact from "@/views/home/Contact";
 import Footer from "@/views/home/Footer";
 import ScrollToTop from "@/views/home/ScrollToTop";
+import { getContributions } from "@/lib/githubContributions.mjs";
 
-export default function Home() {
+export const revalidate = 86400; // refresh GitHub contributions daily
+
+export default async function Home() {
+  const contributions = await getContributions("atik65");
   return (
     <>
       <Navbar />
@@ -18,7 +22,7 @@ export default function Home() {
       <FeaturedWorks />
       <EngineeringDepth />
       <ProfessionalExperience />
-      <Skills />
+      <Skills contributions={contributions} />
       <About />
       <EducationAchievements />
       <Contact />
