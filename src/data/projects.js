@@ -187,7 +187,6 @@ export const projects = [
       img("facd-cab-expo-platform", "admin-members", "Membership management (member details blurred)"),
       img("facd-cab-expo-platform", "admin-sponsors", "Sponsor badge subscriptions (names blurred)"),
       img("facd-cab-expo-platform", "events", "Events listing"),
-      img("facd-cab-expo-platform", "verify", "Public agency verification"),
       img("facd-cab-expo-platform", "about", "About and committees"),
     ],
     cover: "stall-map",
