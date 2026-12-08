@@ -107,6 +107,7 @@ export const projects = [
     videoPoster: "/images/projects/embassy-bangladesh-paris/kiosk-poster.jpg",
     videoCaption:
       "Self-service check-in kiosk: QR scan, appointment selection, token slip, and walk-in instant appointment. Test data only.",
+  },
 
   {
     slug: "facd-cab-expo-platform",
