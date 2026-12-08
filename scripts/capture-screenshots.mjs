@@ -20,7 +20,8 @@ const OUT = path.resolve("public/images/projects");
 
 const SITES = {
   "facd-cab-expo-platform": {
-    [], // list/about/news pages are mostly empty hero space; only the stall map is useful
+    base: "https://www.facdcab.org",
+    pages: [], // list/about/news pages are mostly empty hero space; only the stall map is useful
     discover: async (page, base, shoot) => {
       // Event cards are click handlers (no <a>), so click the first card to learn its slug.
       for (const x of [340, 800, 1260]) {
