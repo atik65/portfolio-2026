@@ -18,7 +18,7 @@ fs.mkdirSync(OUT, { recursive: true });
 // [file name, route, column headers to blur]
 const PAGES = [
   ["admin-dashboard", "/", []],
-  ["admin-events", "/events", [], ["Merritt Simon", "test event"]],
+  ["admin-events", "/events", [], ["*"]],
   ["admin-reports", "/reports-analytics", []],
   ["admin-members", "/membership", ["Member Details"]],
   ["admin-sponsors", "/sponsor-subscriptions", ["User"]],
@@ -29,6 +29,14 @@ const PAGES = [
 async function blurRows(page, texts) {
   if (!texts.length) return;
   await page.evaluate((list) => {
+    if (list.includes("*")) {
+      // "*" = every data row (rows that are not header rows)
+      const rows = [...document.querySelectorAll("tbody tr, [role=row]")].filter(
+        (r) => !r.querySelector("th, [role=columnheader]"),
+      );
+      rows.forEach((r) => (r.style.filter = "blur(7px)"));
+      return;
+    }
     for (const t of list) {
       const el = [...document.querySelectorAll("body *")].find(
         (e) => e.children.length === 0 && e.textContent.trim() === t,
