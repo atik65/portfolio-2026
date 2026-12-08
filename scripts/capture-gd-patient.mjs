@@ -28,7 +28,7 @@ const PAGES = [
 /** Blur phone numbers, emails, dates of birth and the patient ID shown on the profile card. */
 async function blurPersonal(page) {
   await page.evaluate(() => {
-    const re = /(@|^\+?\d[\d\s-]{7,}$|^\d{1,2} [A-Z][a-z]{2} \d{4}$|^[A-Z]{2,4}\d{3,}$)/;
+    const re = /(@|^Patient ID:|^\+?\d[\d\s-]{7,}$|^\d{1,2} [A-Z][a-z]{2} \d{4}$|^[A-Z]{2,4}\d{3,}$)/;
     for (const e of document.querySelectorAll("body *")) {
       if (e.children.length) continue;
       const t = e.textContent.trim();
