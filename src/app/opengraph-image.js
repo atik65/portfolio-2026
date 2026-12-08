@@ -29,7 +29,7 @@ export default function Image() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 40, fontSize: 30, color: "#1DB954" }}>
-          <span>36.7k users</span>
+          <span>43.7k users</span>
           <span>2,490+ bookings</span>
           <span>৳10M in 2 days</span>
         </div>

@@ -40,8 +40,8 @@ export const personalData = {
 
   // Proof strip shown under the hero. All values are verified or confirmed by Atik.
   metrics: [
-    { value: "36.7k", label: "users on an embassy booking platform" },
-    { value: "2,490+", label: "appointments booked in 2.5 months" },
+    { value: "43.7k", label: "users on an embassy booking platform" },
+    { value: "2,490+", label: "appointments booked" },
     { value: "৳10M", label: "expo stall sales in 2 days" },
     { value: "242k", label: "visits on a live chauffeur platform" },
   ],
@@ -151,7 +151,7 @@ export const personalData = {
         "Primary frontend engineer on government, association, healthcare and CRM products, plus backend modules and system design.",
       achievements: [
         {
-          text: "Embassy of Bangladesh, Paris: built the booking site and admin tooling with slot locking and payments; 36.7k users, 2,490+ bookings.",
+          text: "Embassy of Bangladesh, Paris: built the booking site and admin tooling with slot locking and payments; 43.7k users, 2,490+ bookings.",
           project: "embassy-bangladesh-paris",
         },
         {

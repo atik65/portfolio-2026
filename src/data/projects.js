@@ -24,8 +24,8 @@ export const projects = [
     live: "",
     privateRepo: true,
     metrics: [
-      { value: "36.7k", label: "unique users" },
-      { value: "2,490+", label: "bookings in 2.5 months" },
+      { value: "43.7k", label: "unique users" },
+      { value: "2,490+", label: "bookings" },
       { value: "3", label: "languages (EN / BN / FR)" },
       { value: "87", label: "CMS editors, one form engine" },
     ],
@@ -103,6 +103,12 @@ export const projects = [
       img("embassy-bangladesh-paris", "categories", "Service categories and required documents"),
     ],
     cover: "slots",
+    analytics: {
+      src: "/images/projects/embassy-bangladesh-paris/analytics-clarity.webp",
+      alt: "Microsoft Clarity users overview: 43,666 unique users, 43,072 new-user sessions and 1,772 returning-user sessions",
+      caption:
+        "Microsoft Clarity users overview for the appointment website: 43,666 unique users across 44,844 sessions, 96% from new visitors.",
+    },
     video: "/videos/embassy-kiosk-demo.mp4",
     videoPoster: "/images/projects/embassy-bangladesh-paris/kiosk-poster.jpg",
     videoCaption:
