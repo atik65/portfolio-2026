@@ -125,8 +125,8 @@ export const projects = [
     metrics: [
       { value: "~৳10M", label: "stall sales in 2 days" },
       { value: "86", label: "stalls, all booked" },
-      { value: "86.2k", label: "unique users" },
-      { value: "98.8k", label: "sessions" },
+      { value: "99.2k", label: "unique users" },
+      { value: "113.9k", label: "sessions" },
     ],
     context:
       "A Bangladeshi association of education consultancies needed to replace a legacy Django site and sell expo stalls first-come-first-served at launch time, where dozens of exhibitors chase the same premium stalls.",
@@ -194,6 +194,12 @@ export const projects = [
     ],
     cover: "stall-map",
     mobile: "cover-mobile",
+    analytics: {
+      src: "/images/projects/facd-cab-expo-platform/analytics-clarity.webp",
+      alt: "Microsoft Clarity users overview: 99,223 unique users, 105,685 new-user sessions and 8,171 returning-user sessions",
+      caption:
+        "Microsoft Clarity users overview for the public website: 99,223 unique users across 113,856 sessions, 92.8% from new visitors.",
+    },
   },
 
   {

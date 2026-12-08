@@ -113,6 +113,27 @@ export default function ProjectCaseStudy({ project }) {
           ))}
         </section>
 
+        {project.analytics && (
+          <figure className="mb-20 flex flex-col sm:flex-row items-center gap-8 rounded-[28px] border border-white/10 bg-white/[0.03] p-6 md:p-8">
+            <Image
+              src={project.analytics.src}
+              alt={project.analytics.alt}
+              width={443}
+              height={516}
+              sizes="320px"
+              className="w-full max-w-[320px] rounded-2xl border border-white/10"
+            />
+            <figcaption>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-primary font-bold mb-2">
+                Traffic proof
+              </p>
+              <p className="text-white/70 leading-relaxed max-w-md">
+                {project.analytics.caption}
+              </p>
+            </figcaption>
+          </figure>
+        )}
+
         {/* Context + ownership */}
         <section className="grid md:grid-cols-2 gap-10 mb-20">
           <div>
