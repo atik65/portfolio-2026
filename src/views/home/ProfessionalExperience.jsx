@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import {
@@ -81,7 +82,6 @@ export default function ProfessionalExperience() {
 
   const experiences = personalData.experience.map((exp) => ({
     ...exp,
-    achievements: exp.description ? [exp.description] : [], // Use description as achievement for now or refine data
     type: exp.type.toUpperCase(),
   }));
 
@@ -107,9 +107,8 @@ export default function ProfessionalExperience() {
             </span>
           </h2>
           <p className="text-white/40 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-            A timeline of my professional journey, highlighting my roles,
-            responsibilities, and the impact I've delivered across various
-            organizations.
+            Where I've worked, what I built and the outcomes. Each result links to
+            its case study.
           </p>
         </div>
 
@@ -157,6 +156,12 @@ export default function ProfessionalExperience() {
                     </div>
                   </div>
 
+                  {exp.summary && (
+                    <p className="text-white/70 leading-relaxed mb-6 relative z-10">
+                      {exp.summary}
+                    </p>
+                  )}
+
                   <ul className="space-y-4 relative z-10">
                     {exp.achievements.map((item, i) => (
                       <li
@@ -164,12 +169,31 @@ export default function ProfessionalExperience() {
                         className="flex items-start gap-4 group/bullet"
                       >
                         <ArrowRight className="w-4 h-4 text-primary mt-1 shrink-0 group-hover/bullet:translate-x-1 transition-transform" />
-                        <p className="text-white/50 leading-relaxed text-sm md:text-base">
-                          {item}
+                        <p className="text-white/55 leading-relaxed text-sm md:text-base">
+                          {item.text}
+                          {item.project && (
+                            <Link
+                              href={`/projects/${item.project}`}
+                              className="ml-2 text-primary font-semibold whitespace-nowrap hover:underline"
+                            >
+                              Case study →
+                            </Link>
+                          )}
                         </p>
                       </li>
                     ))}
                   </ul>
+
+                  <div className="flex flex-wrap gap-2 mt-8 relative z-10">
+                    {exp.skills.map((sk) => (
+                      <span
+                        key={sk}
+                        className="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-white/70"
+                      >
+                        {sk}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             ))}

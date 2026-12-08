@@ -105,7 +105,7 @@ export default function EducationAchievements() {
     institution: edu.institution,
     period: edu.period,
     type: "ACADEMIC",
-    highlight: edu.achievements,
+    highlight: [edu.achievements, edu.research].filter(Boolean).join(" "),
     details: edu.details,
   }));
 
