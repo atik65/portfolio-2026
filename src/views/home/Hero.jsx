@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import { ArrowRight, Download, Mail, CalendarDays } from "lucide-react";
+import { ArrowRight, Download, CalendarDays } from "lucide-react";
 import { personalData } from "@/data/personalData";
 
 export default function Hero() {
@@ -184,13 +184,6 @@ export default function Hero() {
               Book a Call
             </a>
           )}
-          <a
-            href={`mailto:${personalData.email}`}
-            className="px-8 py-4 rounded-full text-white/70 uppercase text-[11px] tracking-widest hover:text-primary transition-all duration-300 flex items-center gap-2 font-bold cursor-pointer"
-          >
-            <Mail className="w-[18px] h-[18px]" />
-            Email Me
-          </a>
         </div>
 
         {/* Proof strip */}

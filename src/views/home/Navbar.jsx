@@ -278,7 +278,7 @@ export default function Navbar() {
           <button
             onMouseEnter={onCtaEnter}
             onMouseLeave={onCtaLeave}
-            onClick={(e) => handleNavClick(e, "/#contact", "contact")}
+            onClick={() => window.open(personalData.calendar || "/#contact", "_blank", "noopener,noreferrer")}
             className="hidden sm:flex bg-primary font-bold text-white uppercase text-[11px] tracking-widest px-6 py-3 rounded-full items-center gap-3 hover:shadow-[0_0_30px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 cursor-pointer"
           >
             Let&apos;s Talk
