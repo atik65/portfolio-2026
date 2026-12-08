@@ -6,9 +6,8 @@ import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
 import { Star } from "lucide-react";
 import { personalData } from "@/data/personalData";
 import { TextRepel } from "@/components/ui/text-repel";
-import { GithubCalendar } from "@/components/ui/github-calendar";
 
-export default function Skills({ contributions }) {
+export default function Skills() {
   const containerRef = useRef(null);
   const headerRef = useRef(null);
   const gridRef = useRef(null);
@@ -99,10 +98,6 @@ export default function Skills({ contributions }) {
               </ul>
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 flex justify-center">
-          <GithubCalendar variant="minimal" username="atik65" data={contributions} />
         </div>
       </div>
     </section>

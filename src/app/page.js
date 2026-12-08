@@ -6,6 +6,7 @@ import ProfessionalExperience from "@/views/home/ProfessionalExperience";
 import Skills from "@/views/home/Skills";
 import About from "@/views/home/About";
 import EducationAchievements from "@/views/home/EducationCertification";
+import GithubActivity from "@/views/home/GithubActivity";
 import Contact from "@/views/home/Contact";
 import Footer from "@/views/home/Footer";
 import ScrollToTop from "@/views/home/ScrollToTop";
@@ -22,9 +23,10 @@ export default async function Home() {
       <FeaturedWorks />
       <EngineeringDepth />
       <ProfessionalExperience />
-      <Skills contributions={contributions} />
+      <Skills />
       <About />
       <EducationAchievements />
+      <GithubActivity contributions={contributions} />
       <Contact />
       <Footer />
       <ScrollToTop />
