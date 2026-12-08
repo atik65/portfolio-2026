@@ -33,8 +33,7 @@ export default function Footer() {
               </h2>
             </Link>
             <p className="text-white/40 text-base leading-relaxed max-w-sm font-medium">
-              Engineering modern and scalable software solutions. Transforming
-              ideas into scalable, performant apps for real-world impact.
+              Full-stack software engineer building reliable booking, payment and healthcare platforms. Open to local and international roles.
             </p>
             <div className="flex items-center justify-center md:justify-start gap-4">
               {[
@@ -60,10 +59,10 @@ export default function Footer() {
               Discover
             </h4>
             <ul className="space-y-5">
-              {["Home", "About", "Services"].map((item) => (
+              {["Home", "About", "Work"].map((item) => (
                 <li key={item}>
                   <Link
-                    href={item === "Home" ? "#" : `#${item.toLowerCase()}`}
+                    href={item === "Home" ? "/" : `/#${item.toLowerCase()}`}
                     className="text-white/60 hover:text-white transition-colors text-sm font-bold tracking-tight"
                   >
                     {item}
@@ -79,10 +78,10 @@ export default function Footer() {
               Expertise
             </h4>
             <ul className="space-y-5">
-              {["Process", "Skills", "Projects"].map((item) => (
+              {["Depth", "Skills", "Resume"].map((item) => (
                 <li key={item}>
                   <Link
-                    href={`#${item.toLowerCase()}`}
+                    href={item === "Resume" ? "/resume.pdf" : `/#${item.toLowerCase()}`}
                     className="text-white/60 hover:text-white transition-colors text-sm font-bold tracking-tight"
                   >
                     {item}
@@ -101,7 +100,7 @@ export default function Footer() {
               {["Experience", "Education", "Contact"].map((item) => (
                 <li key={item}>
                   <Link
-                    href={`#${item.toLowerCase()}`}
+                    href={item === "Resume" ? "/resume.pdf" : `/#${item.toLowerCase()}`}
                     className="text-white/60 hover:text-white transition-colors text-sm font-bold tracking-tight"
                   >
                     {item}

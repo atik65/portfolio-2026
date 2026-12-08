@@ -278,10 +278,10 @@ export default function Navbar() {
           <button
             onMouseEnter={onCtaEnter}
             onMouseLeave={onCtaLeave}
-            onClick={(e) => handleNavClick(e, "/#about", "about")}
+            onClick={(e) => handleNavClick(e, "/#contact", "contact")}
             className="hidden sm:flex bg-primary font-bold text-white uppercase text-[11px] tracking-widest px-6 py-3 rounded-full items-center gap-3 hover:shadow-[0_0_30px_rgba(29,185,84,0.4)] transition-all duration-300 active:scale-95 cursor-pointer"
           >
-            Get Started
+            Let&apos;s Talk
             <div
               ref={ctaArrowRef}
               className="w-6 h-6 p-1 flex items-center justify-center bg-black/20 rounded-full"

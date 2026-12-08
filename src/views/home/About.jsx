@@ -181,7 +181,7 @@ export default function About() {
                   <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 to-transparent"></div>
                   <div className="z-10 w-full h-full relative">
                     <Image
-                      src="/images/my_avatar.png"
+                      src="/images/my_avatar.webp"
                       alt={personalData.fullName}
                       fill
                       className="object-cover object-top group-hover:scale-110 transition-transform duration-700"
